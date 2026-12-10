@@ -1,13 +1,13 @@
-# Thought Leadership — Flutter mobile app
+﻿# Thought Leadership â€” Flutter mobile app
 
 A Flutter (BLoC) mobile client for the enterprise Thought Leadership platform:
-**Discover → Think → Challenge → Conquer → Amplify**.
+**Discover â†’ Think â†’ Challenge â†’ Conquer â†’ Amplify**.
 
 The app talks to the Python/FastAPI backend in `../backend` through a live
 Cloudflare tunnel URL:
 
 ```
-https://wilderness-enquiries-misc-absolute.trycloudflare.com
+https://adjustment-civil-advertise-barrel.trycloudflare.com
 ```
 
 > The tunnel URL is ephemeral. If the backend is restarted, run
@@ -27,10 +27,10 @@ Khan, Tom Becker).
 
 ## Features
 
-- **Auth** — persisted bearer session, persona switching, editable API base URL.
-- **Home** — portfolio hero, lifecycle counts, KPIs, funnel, attention queue,
+- **Auth** â€” persisted bearer session, persona switching, editable API base URL.
+- **Home** â€” portfolio hero, lifecycle counts, KPIs, funnel, attention queue,
   highest-potential ideas, benefit maturity.
-- **Problem Bank / Explore Ideas / POC Workspace** — search, dynamic filters,
+- **Problem Bank / Explore Ideas / POC Workspace** â€” search, dynamic filters,
   sorting, pagination, pull-to-refresh and create/edit flows.
 - **All 30 modules** through **More**, driven by the backend field catalogue:
   problems, ideas, canvases, AI coach sessions, similarity reviews, SME
@@ -40,19 +40,19 @@ Khan, Tom Becker).
 - **Dynamic forms** render 368 specification fields with the right control type
   (text, long text, select, multi-select chips, person, lookup, dates, ratings,
   currency, percentages, booleans, file references).
-- **AI Idea Coach** — deterministic simulated suggestions with accept / reject,
+- **AI Idea Coach** â€” deterministic simulated suggestions with accept / reject,
   save session, and create an idea draft.
-- **Similar Ideas** — advisory similarity scores with link / collaborate /
+- **Similar Ideas** â€” advisory similarity scores with link / collaborate /
   not-related decisions.
-- **Search & Ask** — grounded portfolio answers with source links.
-- **Leadership Insights** — funnel, conversions, business-unit distribution,
+- **Search & Ask** â€” grounded portfolio answers with source links.
+- **Leadership Insights** â€” funnel, conversions, business-unit distribution,
   benefit maturity, cycle-time measures and leadership exceptions.
-- **Notifications** — unread/action-required filters, mark read/all, deep links.
-- **My Workspace / Profile** — personal actions, owned ideas and POCs, profile
+- **Notifications** â€” unread/action-required filters, mark read/all, deep links.
+- **My Workspace / Profile** â€” personal actions, owned ideas and POCs, profile
   editing.
-- **Workflow actions** — move records through lifecycle stages with audit trail
+- **Workflow actions** â€” move records through lifecycle stages with audit trail
   (every transition is recorded by the API).
-- **Admin** — reset demo data, change API endpoint, sign out.
+- **Admin** â€” reset demo data, change API endpoint, sign out.
 
 ## Architecture
 
@@ -63,7 +63,7 @@ lib/
     config/app_config.dart      API base URL + demo credentials
     theme/app_theme.dart        Material 3 design system
     network/api_client.dart     Dio client, bearer auth, error mapping
-    models/models.dart          User, FieldSpec, CollectionMeta, RecordModel…
+    models/models.dart          User, FieldSpec, CollectionMeta, RecordModelâ€¦
     repositories/               Typed API repository
     utils/formatters.dart       Status tones, dates, field formatting
   features/
@@ -92,7 +92,7 @@ Networking is **dio**. Session/base URL persistence uses **shared_preferences**.
 ```bash
 flutter pub get
 flutter run \
-  --dart-define=API_BASE_URL=https://wilderness-enquiries-misc-absolute.trycloudflare.com
+  --dart-define=API_BASE_URL=https://adjustment-civil-advertise-barrel.trycloudflare.com
 ```
 
 Android emulator note: if you run the backend locally instead of through the
@@ -103,7 +103,7 @@ physical devices.
 flutter analyze     # 0 issues
 flutter test        # domain helper tests
 flutter build apk --release \
-  --dart-define=API_BASE_URL=https://wilderness-enquiries-misc-absolute.trycloudflare.com
+  --dart-define=API_BASE_URL=https://adjustment-civil-advertise-barrel.trycloudflare.com
 ```
 
 ## API surface used
@@ -114,7 +114,7 @@ activity, related records, `/api/home`, `/api/insights`, `/api/workspace`,
 `/api/notifications`, `/api/search`, `/api/ask`, `/api/ai/coach`,
 `/api/ideas/{id}/similar` and `/api/ideas/{id}/similarity-decision`.
 
-Full backend documentation: `https://wilderness-enquiries-misc-absolute.trycloudflare.com/docs`.
+Full backend documentation: `https://adjustment-civil-advertise-barrel.trycloudflare.com/docs`.
 
 ## Notes
 
@@ -122,3 +122,4 @@ Full backend documentation: `https://wilderness-enquiries-misc-absolute.trycloud
   demo emails, and data is stored in a local SQLite database on the backend.
 - AI output is simulated and labelled; every suggestion requires human review.
 - Estimated, measured, validated and realized benefits remain visually distinct.
+

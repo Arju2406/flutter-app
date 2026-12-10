@@ -1,4 +1,4 @@
-/// Runtime configuration.
+﻿/// Runtime configuration.
 ///
 /// The default points at the live Cloudflare tunnel created for this build.
 /// You can override it at build time:
@@ -7,7 +7,7 @@
 class AppConfig {
   static const String defaultApiBaseUrl = String.fromEnvironment(
     'API_BASE_URL',
-    defaultValue: 'https://wilderness-enquiries-misc-absolute.trycloudflare.com',
+    defaultValue: 'https://adjustment-civil-advertise-barrel.trycloudflare.com',
   );
 
   static const String demoEmail = 'priya.raman@northstar.example';
@@ -15,3 +15,4 @@ class AppConfig {
 
   static const String apiDocsPath = '/docs';
 }
+
