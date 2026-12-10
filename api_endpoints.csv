@@ -1,0 +1,32 @@
+﻿Name,Method,URL,Auth,Input,Response
+Health,GET,/health,Public,-,"{status, collections, modules}"
+API health,GET,/api/health,Public,-,"{status, collections, modules}"
+Root,GET,/,Public,-,"{name, version, docs, health, lifecycle[]}"
+Login,POST,/api/auth/login,Public,"{email, password}","{token, token_type, user{}}"
+Demo users,GET,/api/auth/demo-users,Public,-,"{users[], note}"
+Current user,GET,/api/auth/me,Bearer,-,{user{}}
+Update profile,PATCH,/api/auth/me,Bearer,Partial user profile fields,{user{}}
+Screen catalogue,GET,/api/meta/screens,Public,-,"{screens[{slug,label,collection,area,icon,view,record_count}]}"
+Collection list,GET,/api/meta/collections,Public,-,"{collections[{key,label,area,icon,field_count,columns,status_field,read_only}]}"
+Collection schema,GET,/api/meta/collections/{collection},Public,Path: collection key,"{collection{fields[],lookup_options{},required[],statuses[],...}}"
+List records,GET,/api/records/{collection},Bearer,"Query: q, limit, offset, sort, <field>=value","{items[], total, limit, offset, collection}"
+Create record,POST,/api/records/{collection},Bearer,Field-name keyed JSON map,{record{}}
+Get record,GET,/api/records/{collection}/{id},Bearer,"Path: collection, id","{record{}, related[], collection_meta{}}"
+Update record,PATCH,/api/records/{collection}/{id},Bearer,Partial field-name keyed JSON map,{record{}}
+Delete record,DELETE,/api/records/{collection}/{id},Admin,"Path: collection, id","{deleted, id}"
+Change stage,POST,/api/records/{collection}/{id}/transition,Bearer,{stage},{record{}}
+Add comment,POST,/api/records/{collection}/{id}/comments,Bearer,{text},"{comment{id,author,text,at}}"
+Related records,GET,/api/records/{collection}/{id}/related,Bearer,"Path: collection, id","{related[{collection,record{}}]}"
+Activity & audit,GET,/api/records/{collection}/{id}/activity,Bearer,"Path: collection, id","{history[], audit[]}"
+Home dashboard,GET,/api/home,Bearer,-,"{user, greeting, counts{}, funnel[], conversions[], pipeline, net_validated, attention[], ...}"
+Leadership insights,GET,/api/insights,Bearer,-,"{counts{}, funnel[], conversions[], bu_counts[], benefit_maturity{}, attention[], time_measures{}}"
+My workspace,GET,/api/workspace,Bearer,-,"{user, counts{}, my_ideas[], my_pocs[], my_reviews[], actions[]}"
+Notifications,GET,/api/notifications,Bearer,-,"{items[], unread}"
+Mark one read,POST,/api/notifications/{id}/read,Bearer,Path: notification id,{notification{}}
+Mark all read,POST,/api/notifications/read-all,Bearer,-,{updated}
+Search,GET,/api/search,Bearer,Query: q,"{query, groups[{key,label,items[]}], answer}"
+Ask (grounded),POST,/api/ask,Bearer,{question},"{question, answer, groups[], grounding[]}"
+AI Idea Coach,POST,/api/ai/coach,Bearer,{input} (min 30 chars),"{input, suggestions[{key,label,text}], model, generated_at, notice}"
+Similar ideas,GET,/api/ideas/{id}/similar,Bearer,Path idea id; query limit 1-10,"{source{}, matches[{record{},score,common[]}], notice}"
+Similarity decision,POST,/api/ideas/{id}/similarity-decision,Bearer,"{target_id, decision, score, reason}",{review{}}
+Reset demo,POST,/api/admin/reset,Admin,-,{reset: true}

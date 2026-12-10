@@ -122,7 +122,7 @@ activity, related records, `/api/home`, `/api/insights`, `/api/workspace`,
 
 Full backend documentation: `https://curriculum-presented-jefferson-neck.trycloudflare.com/docs`  
 
-Complete API reference: [API.md](API.md). Machine-readable summary: [api-endpoints.csv](../backend/api_endpoints.csv).
+Complete API reference: [API.md](API.md). Machine-readable summary: [api_endpoints.csv](api_endpoints.csv).
 
 ## Notes
 
@@ -130,6 +130,7 @@ Complete API reference: [API.md](API.md). Machine-readable summary: [api-endpoin
   demo emails, and data is stored in a local SQLite database on the backend.
 - AI output is simulated and labelled; every suggestion requires human review.
 - Estimated, measured, validated and realized benefits remain visually distinct.
+
 
 
 
