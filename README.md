@@ -1,13 +1,13 @@
-# Thought Leadership â€” Flutter mobile app
+# Thought Leadership Ã¢â‚¬â€ Flutter mobile app
 
 A Flutter (BLoC) mobile client for the enterprise Thought Leadership platform:
-**Discover â†’ Think â†’ Challenge â†’ Conquer â†’ Amplify**.
+**Discover Ã¢â€ â€™ Think Ã¢â€ â€™ Challenge Ã¢â€ â€™ Conquer Ã¢â€ â€™ Amplify**.
 
 The app talks to the Python/FastAPI backend in `../backend` through a live
 Cloudflare tunnel URL:
 
 ```
-https://post-schedules-forbes-manufacture.trycloudflare.com
+https://alloy-records-april-student.trycloudflare.com
 ```
 
 > The tunnel URL is ephemeral. If the backend is restarted, run
@@ -17,7 +17,7 @@ https://post-schedules-forbes-manufacture.trycloudflare.com
 > **Automatic discovery:** on startup the app reads `tunnel.json` through the
 > GitHub Contents API (with the raw file as fallback) and
 > switches to the advertised API URL. A rotated tunnel therefore needs only a
-> commit + push of that JSON — no app rebuild. Offline, it falls back to the
+> commit + push of that JSON â€” no app rebuild. Offline, it falls back to the
 > last saved URL. You can also edit the URL on the sign-in screen at any time.
 
 ## Demo sign-in
@@ -33,10 +33,10 @@ Khan, Tom Becker).
 
 ## Features
 
-- **Auth** â€” persisted bearer session, persona switching, editable API base URL.
-- **Home** â€” portfolio hero, lifecycle counts, KPIs, funnel, attention queue,
+- **Auth** Ã¢â‚¬â€ persisted bearer session, persona switching, editable API base URL.
+- **Home** Ã¢â‚¬â€ portfolio hero, lifecycle counts, KPIs, funnel, attention queue,
   highest-potential ideas, benefit maturity.
-- **Problem Bank / Explore Ideas / POC Workspace** â€” search, dynamic filters,
+- **Problem Bank / Explore Ideas / POC Workspace** Ã¢â‚¬â€ search, dynamic filters,
   sorting, pagination, pull-to-refresh and create/edit flows.
 - **All 30 modules** through **More**, driven by the backend field catalogue:
   problems, ideas, canvases, AI coach sessions, similarity reviews, SME
@@ -46,19 +46,19 @@ Khan, Tom Becker).
 - **Dynamic forms** render 368 specification fields with the right control type
   (text, long text, select, multi-select chips, person, lookup, dates, ratings,
   currency, percentages, booleans, file references).
-- **AI Idea Coach** â€” deterministic simulated suggestions with accept / reject,
+- **AI Idea Coach** Ã¢â‚¬â€ deterministic simulated suggestions with accept / reject,
   save session, and create an idea draft.
-- **Similar Ideas** â€” advisory similarity scores with link / collaborate /
+- **Similar Ideas** Ã¢â‚¬â€ advisory similarity scores with link / collaborate /
   not-related decisions.
-- **Search & Ask** â€” grounded portfolio answers with source links.
-- **Leadership Insights** â€” funnel, conversions, business-unit distribution,
+- **Search & Ask** Ã¢â‚¬â€ grounded portfolio answers with source links.
+- **Leadership Insights** Ã¢â‚¬â€ funnel, conversions, business-unit distribution,
   benefit maturity, cycle-time measures and leadership exceptions.
-- **Notifications** â€” unread/action-required filters, mark read/all, deep links.
-- **My Workspace / Profile** â€” personal actions, owned ideas and POCs, profile
+- **Notifications** Ã¢â‚¬â€ unread/action-required filters, mark read/all, deep links.
+- **My Workspace / Profile** Ã¢â‚¬â€ personal actions, owned ideas and POCs, profile
   editing.
-- **Workflow actions** â€” move records through lifecycle stages with audit trail
+- **Workflow actions** Ã¢â‚¬â€ move records through lifecycle stages with audit trail
   (every transition is recorded by the API).
-- **Admin** â€” reset demo data, change API endpoint, sign out.
+- **Admin** Ã¢â‚¬â€ reset demo data, change API endpoint, sign out.
 
 ## Architecture
 
@@ -69,7 +69,7 @@ lib/
     config/app_config.dart      API base URL + demo credentials
     theme/app_theme.dart        Material 3 design system
     network/api_client.dart     Dio client, bearer auth, error mapping
-    models/models.dart          User, FieldSpec, CollectionMeta, RecordModelâ€¦
+    models/models.dart          User, FieldSpec, CollectionMeta, RecordModelÃ¢â‚¬Â¦
     repositories/               Typed API repository
     utils/formatters.dart       Status tones, dates, field formatting
   features/
@@ -98,7 +98,7 @@ Networking is **dio**. Session/base URL persistence uses **shared_preferences**.
 ```bash
 flutter pub get
 flutter run \
-  --dart-define=API_BASE_URL=https://post-schedules-forbes-manufacture.trycloudflare.com
+  --dart-define=API_BASE_URL=https://alloy-records-april-student.trycloudflare.com
 ```
 
 Android emulator note: if you run the backend locally instead of through the
@@ -109,7 +109,7 @@ physical devices.
 flutter analyze     # 0 issues
 flutter test        # domain helper tests
 flutter build apk --release \
-  --dart-define=API_BASE_URL=https://post-schedules-forbes-manufacture.trycloudflare.com
+  --dart-define=API_BASE_URL=https://alloy-records-april-student.trycloudflare.com
 ```
 
 ## API surface used
@@ -120,13 +120,13 @@ activity, related records, `/api/home`, `/api/insights`, `/api/workspace`,
 `/api/notifications`, `/api/search`, `/api/ask`, `/api/ai/coach`,
 `/api/ideas/{id}/similar` and `/api/ideas/{id}/similarity-decision`.
 
-Full backend documentation: `https://post-schedules-forbes-manufacture.trycloudflare.com/docs`  
+Full backend documentation: `https://alloy-records-april-student.trycloudflare.com/docs`  
 
 Complete API reference: [API.md](API.md). Machine-readable summary: [api_endpoints.csv](api_endpoints.csv).
 
-Five-column request/response table (31 endpoints, captured live): [API_DOCUMENTATION.html](API_DOCUMENTATION.html) · [CSV](API_DOCUMENTATION.csv).
+Five-column request/response table (31 endpoints, captured live): [API_DOCUMENTATION.html](API_DOCUMENTATION.html) Â· [CSV](API_DOCUMENTATION.csv).
 
-Rendered live from the backend: **https://post-schedules-forbes-manufacture.trycloudflare.com/api-documentation** (CSV: `/api-documentation.csv`).
+Rendered live from the backend: **https://alloy-records-april-student.trycloudflare.com/api-documentation** (CSV: `/api-documentation.csv`).
 
 ## Notes
 
