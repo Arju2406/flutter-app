@@ -30,7 +30,10 @@ class PlatformRepository {
       );
       final response = await dio.get(AppConfig.tunnelDiscoveryUrl);
       dynamic data = response.data;
-      if (data is String) data = jsonDecode(data);
+      if (data is String) {
+        // Some editors/servers include a UTF-8 BOM; jsonDecode rejects it.
+        data = jsonDecode(data.replaceFirst(RegExp(r'^\uFEFF'), ''));
+      }
       if (data is Map && data['base_url'] != null) {
         final discovered = normalizeBaseUrl(data['base_url'].toString());
         if (discovered.isNotEmpty) return discovered;
