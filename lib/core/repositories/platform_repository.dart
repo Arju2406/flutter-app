@@ -20,26 +20,67 @@ class PlatformRepository {
   void setBaseUrl(String value) => api.setBaseUrl(value);
 
   /// Reads the public tunnel discovery file. Returns null when offline.
+  /// GitHub's Contents API is tried first because raw.githubusercontent can be
+  /// cached for several minutes after the watchdog pushes a new URL.
   Future<String?> discoverBaseUrl() async {
+    final dio = Dio(
+      BaseOptions(
+        connectTimeout: const Duration(seconds: 6),
+        receiveTimeout: const Duration(seconds: 6),
+        headers: {'User-Agent': 'thought-leadership-mobile'},
+      ),
+    );
+
+    Future<String?> fromApi() async {
+      try {
+        final response = await dio.get(
+          AppConfig.tunnelDiscoveryApi,
+          options: Options(headers: {'Accept': 'application/vnd.github.raw'}),
+        );
+        final parsed = _parseDiscovery(response.data, base64Encoded: false);
+        if (parsed != null) return parsed;
+      } catch (_) {}
+      return null;
+    }
+
+    Future<String?> fromRaw() async {
+      try {
+        final response = await dio.get(AppConfig.tunnelDiscoveryUrl);
+        return _parseDiscovery(response.data, base64Encoded: true);
+      } catch (_) {}
+      return null;
+    }
+
+    return await fromApi() ?? await fromRaw();
+  }
+
+  String? _parseDiscovery(dynamic data, {required bool base64Encoded}) {
     try {
-      final dio = Dio(
-        BaseOptions(
-          connectTimeout: const Duration(seconds: 5),
-          receiveTimeout: const Duration(seconds: 5),
-        ),
-      );
-      final response = await dio.get(AppConfig.tunnelDiscoveryUrl);
-      dynamic data = response.data;
-      if (data is String) {
-        // Some editors/servers include a UTF-8 BOM; jsonDecode rejects it.
-        data = jsonDecode(data.replaceFirst(RegExp(r'^\uFEFF'), ''));
+      if (data is Map) {
+        if (data['base_url'] != null) {
+          final value = normalizeBaseUrl(data['base_url'].toString());
+          if (value.isNotEmpty) return value;
+        }
+        final content = data['content'];
+        if (content is String && content.isNotEmpty) {
+          final decoded = utf8.decode(base64Decode(content.replaceAll('\n', '')));
+          final map = jsonDecode(decoded.replaceFirst(RegExp(r'^\uFEFF'), ''));
+          if (map is Map && map['base_url'] != null) {
+            final value = normalizeBaseUrl(map['base_url'].toString());
+            if (value.isNotEmpty) return value;
+          }
+        }
+        return null;
       }
-      if (data is Map && data['base_url'] != null) {
-        final discovered = normalizeBaseUrl(data['base_url'].toString());
-        if (discovered.isNotEmpty) return discovered;
+      if (data is String) {
+        final map = jsonDecode(data.replaceFirst(RegExp(r'^\uFEFF'), ''));
+        if (map is Map && map['base_url'] != null) {
+          final value = normalizeBaseUrl(map['base_url'].toString());
+          if (value.isNotEmpty) return value;
+        }
       }
     } catch (_) {
-      // Offline or GitHub unavailable — keep the stored/default URL.
+      // Malformed discovery payload — try the next source.
     }
     return null;
   }
