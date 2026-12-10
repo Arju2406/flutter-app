@@ -2,7 +2,7 @@
 ///
 /// The default points at the live Cloudflare tunnel created for this build.
 /// You can override it at build time:
-///   flutter run --dart-define=API_BASE_URL=https://your-tunnel.trycloudflare.com
+///   flutter run --dart-define=API_BASE_URL=https://curriculum-presented-jefferson-neck.trycloudflare.com
 /// Users can also change the server URL on the login screen; it is persisted.
 class AppConfig {
   static const String defaultApiBaseUrl = String.fromEnvironment(
@@ -20,5 +20,6 @@ class AppConfig {
 
   static const String apiDocsPath = '/docs';
 }
+
 
 
