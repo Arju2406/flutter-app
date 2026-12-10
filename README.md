@@ -7,7 +7,7 @@ The app talks to the Python/FastAPI backend in `../backend` through a live
 Cloudflare tunnel URL:
 
 ```
-https://adjustment-civil-advertise-barrel.trycloudflare.com
+https://curriculum-presented-jefferson-neck.trycloudflare.com
 ```
 
 > The tunnel URL is ephemeral. If the backend is restarted, run
@@ -92,7 +92,7 @@ Networking is **dio**. Session/base URL persistence uses **shared_preferences**.
 ```bash
 flutter pub get
 flutter run \
-  --dart-define=API_BASE_URL=https://adjustment-civil-advertise-barrel.trycloudflare.com
+  --dart-define=API_BASE_URL=https://curriculum-presented-jefferson-neck.trycloudflare.com
 ```
 
 Android emulator note: if you run the backend locally instead of through the
@@ -103,7 +103,7 @@ physical devices.
 flutter analyze     # 0 issues
 flutter test        # domain helper tests
 flutter build apk --release \
-  --dart-define=API_BASE_URL=https://adjustment-civil-advertise-barrel.trycloudflare.com
+  --dart-define=API_BASE_URL=https://curriculum-presented-jefferson-neck.trycloudflare.com
 ```
 
 ## API surface used
@@ -114,7 +114,7 @@ activity, related records, `/api/home`, `/api/insights`, `/api/workspace`,
 `/api/notifications`, `/api/search`, `/api/ask`, `/api/ai/coach`,
 `/api/ideas/{id}/similar` and `/api/ideas/{id}/similarity-decision`.
 
-Full backend documentation: `https://adjustment-civil-advertise-barrel.trycloudflare.com/docs`.
+Full backend documentation: `https://curriculum-presented-jefferson-neck.trycloudflare.com/docs`.
 
 ## Notes
 
@@ -122,4 +122,5 @@ Full backend documentation: `https://adjustment-civil-advertise-barrel.trycloudf
   demo emails, and data is stored in a local SQLite database on the backend.
 - AI output is simulated and labelled; every suggestion requires human review.
 - Estimated, measured, validated and realized benefits remain visually distinct.
+
 

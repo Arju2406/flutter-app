@@ -7,7 +7,7 @@
 class AppConfig {
   static const String defaultApiBaseUrl = String.fromEnvironment(
     'API_BASE_URL',
-    defaultValue: 'https://adjustment-civil-advertise-barrel.trycloudflare.com',
+    defaultValue: 'https://curriculum-presented-jefferson-neck.trycloudflare.com',
   );
 
   static const String demoEmail = 'priya.raman@northstar.example';
@@ -15,4 +15,5 @@ class AppConfig {
 
   static const String apiDocsPath = '/docs';
 }
+
 
