@@ -86,8 +86,20 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
 
   Future<void> _onStarted(AuthStarted event, Emitter<AuthState> emit) async {
     final prefs = await SharedPreferences.getInstance();
-    final baseUrl = prefs.getString(_kBaseUrl) ?? AppConfig.defaultApiBaseUrl;
+    var baseUrl = prefs.getString(_kBaseUrl) ?? AppConfig.defaultApiBaseUrl;
     final token = prefs.getString(_kToken);
+    final managedTunnel = baseUrl.contains('.trycloudflare.com') || !prefs.containsKey(_kBaseUrl);
+
+    // Quick-tunnel URLs change when cloudflared restarts. The public
+    // discovery file keeps installs working without a rebuild.
+    if (managedTunnel) {
+      final discovered = await repository.discoverBaseUrl();
+      if (discovered != null && discovered != baseUrl) {
+        baseUrl = discovered;
+        await prefs.setString(_kBaseUrl, baseUrl);
+      }
+    }
+
     repository.setBaseUrl(baseUrl);
     repository.api.setToken(token);
     if (token == null || token.isEmpty) {
@@ -98,6 +110,22 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       final user = await repository.me();
       emit(AuthState(status: AuthStatus.authenticated, baseUrl: baseUrl, user: user));
     } catch (_) {
+      // The saved tunnel may have rotated: refresh discovery once and retry.
+      if (managedTunnel) {
+        final retryUrl = await repository.discoverBaseUrl();
+        if (retryUrl != null && retryUrl != baseUrl) {
+          baseUrl = retryUrl;
+          repository.setBaseUrl(baseUrl);
+          await prefs.setString(_kBaseUrl, baseUrl);
+          try {
+            final user = await repository.me();
+            emit(AuthState(status: AuthStatus.authenticated, baseUrl: baseUrl, user: user));
+            return;
+          } catch (_) {
+            // Fall through and require a fresh sign-in.
+          }
+        }
+      }
       repository.api.setToken(null);
       await prefs.remove(_kToken);
       emit(AuthState(status: AuthStatus.unauthenticated, baseUrl: baseUrl));

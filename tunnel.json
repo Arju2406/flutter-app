@@ -1,0 +1,5 @@
+{
+  "base_url": "https://curriculum-presented-jefferson-neck.trycloudflare.com",
+  "updated_at": "2026-12-10T12:40:00Z",
+  "note": "Updated whenever the backend quick tunnel restarts. The Flutter app reads this file at startup so the API URL stays current without a rebuild."
+}

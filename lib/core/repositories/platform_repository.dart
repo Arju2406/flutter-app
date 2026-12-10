@@ -1,3 +1,7 @@
+import 'dart:convert';
+
+import 'package:dio/dio.dart';
+
 import '../config/app_config.dart';
 import '../models/models.dart';
 import '../network/api_client.dart';
@@ -14,6 +18,28 @@ class PlatformRepository {
   String get baseUrl => api.baseUrl;
 
   void setBaseUrl(String value) => api.setBaseUrl(value);
+
+  /// Reads the public tunnel discovery file. Returns null when offline.
+  Future<String?> discoverBaseUrl() async {
+    try {
+      final dio = Dio(
+        BaseOptions(
+          connectTimeout: const Duration(seconds: 5),
+          receiveTimeout: const Duration(seconds: 5),
+        ),
+      );
+      final response = await dio.get(AppConfig.tunnelDiscoveryUrl);
+      dynamic data = response.data;
+      if (data is String) data = jsonDecode(data);
+      if (data is Map && data['base_url'] != null) {
+        final discovered = normalizeBaseUrl(data['base_url'].toString());
+        if (discovered.isNotEmpty) return discovered;
+      }
+    } catch (_) {
+      // Offline or GitHub unavailable — keep the stored/default URL.
+    }
+    return null;
+  }
 
   Future<Map<String, dynamic>> login(String email, String password) async {
     final data = await api.post('/api/auth/login', data: {

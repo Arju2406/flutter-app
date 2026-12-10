@@ -11,8 +11,14 @@ https://curriculum-presented-jefferson-neck.trycloudflare.com
 ```
 
 > The tunnel URL is ephemeral. If the backend is restarted, run
-> `backend/tunnel.ps1` again and update the URL on the app's sign-in screen
-> (or rebuild with `--dart-define=API_BASE_URL=...`).
+> `backend/start.ps1 -UpdateFrontend`; it refreshes `tunnel.json` (and this
+> README/app default) to the new URL.
+>
+> **Automatic discovery:** on startup the app reads
+> `https://raw.githubusercontent.com/Arju2406/flutter-app/main/tunnel.json` and
+> switches to the advertised API URL. A rotated tunnel therefore needs only a
+> commit + push of that JSON — no app rebuild. Offline, it falls back to the
+> last saved URL. You can also edit the URL on the sign-in screen at any time.
 
 ## Demo sign-in
 
