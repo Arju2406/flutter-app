@@ -1,10 +1,10 @@
-﻿# Thought Leadership API â€” Reference
+# Thought Leadership API â€” Reference
 
 **Version:** 1.0.0 Â· **Last verified:** 10 December 2026
 **Type:** REST / JSON Â· **Backend:** FastAPI + SQLite
 **Interactive docs:** `/docs` (Swagger UI) Â· `/redoc` Â· `/openapi.json`
 **Five-column table (live responses):** `API_DOCUMENTATION.html` Â· `API_DOCUMENTATION.csv`
-**Rendered live:** https://finding-harbor-directed-viruses.trycloudflare.com/api-documentation Â· **CSV:** `/api-documentation.csv`
+**Rendered live:** https://post-schedules-forbes-manufacture.trycloudflare.com/api-documentation Â· **CSV:** `/api-documentation.csv`
 **Generator:** `generate_api_doc_table.py` (runs against an isolated demo database)
 
 ---
@@ -13,7 +13,7 @@
 
 | Environment | Base URL | Notes |
 | --- | --- | --- |
-| Public tunnel (current) | `https://finding-harbor-directed-viruses.trycloudflare.com` | Ephemeral Cloudflare quick tunnel |
+| Public tunnel (current) | `https://post-schedules-forbes-manufacture.trycloudflare.com` | Ephemeral Cloudflare quick tunnel |
 | Local machine | `http://127.0.0.1:8000` | Uvicorn default |
 | Android emulator â†’ local | `http://10.0.2.2:8000` | Host loopback from emulator |
 | URL discovery file | `https://raw.githubusercontent.com/Arju2406/flutter-app/main/tunnel.json` | `{ "base_url": "â€¦" }`; the Flutter app reads this on startup |
@@ -588,7 +588,7 @@ All errors are JSON:
 ## 12. Quick start (cURL)
 
 ```bash
-BASE=https://finding-harbor-directed-viruses.trycloudflare.com
+BASE=https://post-schedules-forbes-manufacture.trycloudflare.com
 
 # 1. Login
 TOKEN=$(curl -s -X POST "$BASE/api/auth/login" \
