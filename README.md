@@ -14,8 +14,8 @@ https://post-schedules-forbes-manufacture.trycloudflare.com
 > `backend/start.ps1 -UpdateFrontend`; it refreshes `tunnel.json` (and this
 > README/app default) to the new URL.
 >
-> **Automatic discovery:** on startup the app reads
-> `https://raw.githubusercontent.com/Arju2406/flutter-app/main/tunnel.json` and
+> **Automatic discovery:** on startup the app reads `tunnel.json` through the
+> GitHub Contents API (with the raw file as fallback) and
 > switches to the advertised API URL. A rotated tunnel therefore needs only a
 > commit + push of that JSON — no app rebuild. Offline, it falls back to the
 > last saved URL. You can also edit the URL on the sign-in screen at any time.
