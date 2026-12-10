@@ -126,6 +126,8 @@ Complete API reference: [API.md](API.md). Machine-readable summary: [api_endpoin
 
 Five-column request/response table (31 endpoints, captured live): [API_DOCUMENTATION.html](API_DOCUMENTATION.html) · [CSV](API_DOCUMENTATION.csv).
 
+Rendered live from the backend: **https://curriculum-presented-jefferson-neck.trycloudflare.com/api-documentation** (CSV: `/api-documentation.csv`).
+
 ## Notes
 
 - This is a demo environment: authentication accepts any password for known
