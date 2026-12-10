@@ -120,7 +120,9 @@ activity, related records, `/api/home`, `/api/insights`, `/api/workspace`,
 `/api/notifications`, `/api/search`, `/api/ask`, `/api/ai/coach`,
 `/api/ideas/{id}/similar` and `/api/ideas/{id}/similarity-decision`.
 
-Full backend documentation: `https://curriculum-presented-jefferson-neck.trycloudflare.com/docs`.
+Full backend documentation: `https://curriculum-presented-jefferson-neck.trycloudflare.com/docs`  
+
+Complete API reference: [API.md](API.md). Machine-readable summary: [api-endpoints.csv](../backend/api_endpoints.csv).
 
 ## Notes
 
@@ -128,5 +130,6 @@ Full backend documentation: `https://curriculum-presented-jefferson-neck.tryclou
   demo emails, and data is stored in a local SQLite database on the backend.
 - AI output is simulated and labelled; every suggestion requires human review.
 - Estimated, measured, validated and realized benefits remain visually distinct.
+
 
 
