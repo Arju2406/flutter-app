@@ -7,7 +7,7 @@ The app talks to the Python/FastAPI backend in `../backend` through a live
 Cloudflare tunnel URL:
 
 ```
-https://curriculum-presented-jefferson-neck.trycloudflare.com
+https://finding-harbor-directed-viruses.trycloudflare.com
 ```
 
 > The tunnel URL is ephemeral. If the backend is restarted, run
@@ -98,7 +98,7 @@ Networking is **dio**. Session/base URL persistence uses **shared_preferences**.
 ```bash
 flutter pub get
 flutter run \
-  --dart-define=API_BASE_URL=https://curriculum-presented-jefferson-neck.trycloudflare.com
+  --dart-define=API_BASE_URL=https://finding-harbor-directed-viruses.trycloudflare.com
 ```
 
 Android emulator note: if you run the backend locally instead of through the
@@ -109,7 +109,7 @@ physical devices.
 flutter analyze     # 0 issues
 flutter test        # domain helper tests
 flutter build apk --release \
-  --dart-define=API_BASE_URL=https://curriculum-presented-jefferson-neck.trycloudflare.com
+  --dart-define=API_BASE_URL=https://finding-harbor-directed-viruses.trycloudflare.com
 ```
 
 ## API surface used
@@ -120,13 +120,13 @@ activity, related records, `/api/home`, `/api/insights`, `/api/workspace`,
 `/api/notifications`, `/api/search`, `/api/ask`, `/api/ai/coach`,
 `/api/ideas/{id}/similar` and `/api/ideas/{id}/similarity-decision`.
 
-Full backend documentation: `https://curriculum-presented-jefferson-neck.trycloudflare.com/docs`  
+Full backend documentation: `https://finding-harbor-directed-viruses.trycloudflare.com/docs`  
 
 Complete API reference: [API.md](API.md). Machine-readable summary: [api_endpoints.csv](api_endpoints.csv).
 
 Five-column request/response table (31 endpoints, captured live): [API_DOCUMENTATION.html](API_DOCUMENTATION.html) · [CSV](API_DOCUMENTATION.csv).
 
-Rendered live from the backend: **https://curriculum-presented-jefferson-neck.trycloudflare.com/api-documentation** (CSV: `/api-documentation.csv`).
+Rendered live from the backend: **https://finding-harbor-directed-viruses.trycloudflare.com/api-documentation** (CSV: `/api-documentation.csv`).
 
 ## Notes
 
@@ -134,6 +134,7 @@ Rendered live from the backend: **https://curriculum-presented-jefferson-neck.tr
   demo emails, and data is stored in a local SQLite database on the backend.
 - AI output is simulated and labelled; every suggestion requires human review.
 - Estimated, measured, validated and realized benefits remain visually distinct.
+
 
 
 

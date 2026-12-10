@@ -1,10 +1,10 @@
-# Thought Leadership API — Reference
+﻿# Thought Leadership API â€” Reference
 
-**Version:** 1.0.0 · **Last verified:** 10 December 2026
-**Type:** REST / JSON · **Backend:** FastAPI + SQLite
-**Interactive docs:** `/docs` (Swagger UI) · `/redoc` · `/openapi.json`
-**Five-column table (live responses):** `API_DOCUMENTATION.html` · `API_DOCUMENTATION.csv`
-**Rendered live:** https://curriculum-presented-jefferson-neck.trycloudflare.com/api-documentation · **CSV:** `/api-documentation.csv`
+**Version:** 1.0.0 Â· **Last verified:** 10 December 2026
+**Type:** REST / JSON Â· **Backend:** FastAPI + SQLite
+**Interactive docs:** `/docs` (Swagger UI) Â· `/redoc` Â· `/openapi.json`
+**Five-column table (live responses):** `API_DOCUMENTATION.html` Â· `API_DOCUMENTATION.csv`
+**Rendered live:** https://finding-harbor-directed-viruses.trycloudflare.com/api-documentation Â· **CSV:** `/api-documentation.csv`
 **Generator:** `generate_api_doc_table.py` (runs against an isolated demo database)
 
 ---
@@ -13,14 +13,14 @@
 
 | Environment | Base URL | Notes |
 | --- | --- | --- |
-| Public tunnel (current) | `https://curriculum-presented-jefferson-neck.trycloudflare.com` | Ephemeral Cloudflare quick tunnel |
+| Public tunnel (current) | `https://finding-harbor-directed-viruses.trycloudflare.com` | Ephemeral Cloudflare quick tunnel |
 | Local machine | `http://127.0.0.1:8000` | Uvicorn default |
-| Android emulator → local | `http://10.0.2.2:8000` | Host loopback from emulator |
-| URL discovery file | `https://raw.githubusercontent.com/Arju2406/flutter-app/main/tunnel.json` | `{ "base_url": "…" }`; the Flutter app reads this on startup |
+| Android emulator â†’ local | `http://10.0.2.2:8000` | Host loopback from emulator |
+| URL discovery file | `https://raw.githubusercontent.com/Arju2406/flutter-app/main/tunnel.json` | `{ "base_url": "â€¦" }`; the Flutter app reads this on startup |
 
 > The tunnel URL changes when `cloudflared` restarts. The mobile app auto-discovers
 > the current URL from `tunnel.json`; the URL can also be edited on the sign-in
-> screen or under **More → API server**.
+> screen or under **More â†’ API server**.
 
 **Content type:** `application/json` for every request and response body.
 **Encoding:** UTF-8.
@@ -57,16 +57,16 @@ Authorization: Bearer <token>
 
 | # | Name | Method & URL | Auth | Input | Response structure |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Health | `GET /health` | Public | — | `{status, collections, modules}` |
-| 2 | API health | `GET /api/health` | Public | — | `{status, collections, modules}` |
-| 3 | Root | `GET /` | Public | — | `{name, version, docs, health, lifecycle[]}` |
+| 1 | Health | `GET /health` | Public | â€” | `{status, collections, modules}` |
+| 2 | API health | `GET /api/health` | Public | â€” | `{status, collections, modules}` |
+| 3 | Root | `GET /` | Public | â€” | `{name, version, docs, health, lifecycle[]}` |
 | 4 | Login | `POST /api/auth/login` | Public | `{email, password}` | `{token, token_type, user{}}` |
-| 5 | Demo users | `GET /api/auth/demo-users` | Public | — | `{users[{id,name,email,designation,business_unit,roles[]}], note}` |
-| 6 | Current user | `GET /api/auth/me` | Bearer | — | `{user{}}` |
+| 5 | Demo users | `GET /api/auth/demo-users` | Public | â€” | `{users[{id,name,email,designation,business_unit,roles[]}], note}` |
+| 6 | Current user | `GET /api/auth/me` | Bearer | â€” | `{user{}}` |
 | 7 | Update profile | `PATCH /api/auth/me` | Bearer | Partial user profile fields | `{user{}}` |
-| 8 | Screen catalogue | `GET /api/meta/screens` | Public | — | `{screens[{slug,label,collection,area,icon,view?,record_count}]}` |
-| 9 | Collection list | `GET /api/meta/collections` | Public | — | `{collections[{key,label,area,icon,field_count,columns,status_field,read_only}]}` |
-| 10 | Collection schema | `GET /api/meta/collections/{collection}` | Public | Path: collection key | `{collection{fields[],lookup_options{},statuses[],required[],…}}` |
+| 8 | Screen catalogue | `GET /api/meta/screens` | Public | â€” | `{screens[{slug,label,collection,area,icon,view?,record_count}]}` |
+| 9 | Collection list | `GET /api/meta/collections` | Public | â€” | `{collections[{key,label,area,icon,field_count,columns,status_field,read_only}]}` |
+| 10 | Collection schema | `GET /api/meta/collections/{collection}` | Public | Path: collection key | `{collection{fields[],lookup_options{},statuses[],required[],â€¦}}` |
 | 11 | List records | `GET /api/records/{collection}` | Bearer | Query: `q,limit,offset,sort,<field>=value` | `{items[],total,limit,offset,collection}` |
 | 12 | Create record | `POST /api/records/{collection}` | Bearer | Record field map | `{record{}}` |
 | 13 | Get record | `GET /api/records/{collection}/{id}` | Bearer | Path IDs | `{record{},related[],collection_meta{}}` |
@@ -76,34 +76,34 @@ Authorization: Bearer <token>
 | 17 | Add comment | `POST /api/records/{collection}/{id}/comments` | Bearer | `{text}` | `{comment{id,author,text,at}}` |
 | 18 | Related records | `GET /api/records/{collection}/{id}/related` | Bearer | Path IDs | `{related[{collection,record{}}]}` |
 | 19 | Activity & audit | `GET /api/records/{collection}/{id}/activity` | Bearer | Path IDs | `{history[],audit[]}` |
-| 20 | Home dashboard | `GET /api/home` | Bearer | — | `{user,greeting,counts{},funnel[],…}` |
-| 21 | Leadership insights | `GET /api/insights` | Bearer | — | `{counts{},funnel[],bu_counts[],…}` |
-| 22 | My workspace | `GET /api/workspace` | Bearer | — | `{user,counts{},my_ideas[],my_pocs[],…}` |
-| 23 | Notifications | `GET /api/notifications` | Bearer | — | `{items[],unread}` |
+| 20 | Home dashboard | `GET /api/home` | Bearer | â€” | `{user,greeting,counts{},funnel[],â€¦}` |
+| 21 | Leadership insights | `GET /api/insights` | Bearer | â€” | `{counts{},funnel[],bu_counts[],â€¦}` |
+| 22 | My workspace | `GET /api/workspace` | Bearer | â€” | `{user,counts{},my_ideas[],my_pocs[],â€¦}` |
+| 23 | Notifications | `GET /api/notifications` | Bearer | â€” | `{items[],unread}` |
 | 24 | Mark one read | `POST /api/notifications/{id}/read` | Bearer | Path: notification ID | `{notification{}}` |
-| 25 | Mark all read | `POST /api/notifications/read-all` | Bearer | — | `{updated}` |
+| 25 | Mark all read | `POST /api/notifications/read-all` | Bearer | â€” | `{updated}` |
 | 26 | Search | `GET /api/search` | Bearer | Query: `q` | `{query,groups[{key,label,items[]}],answer}` |
 | 27 | Ask (grounded) | `POST /api/ask` | Bearer | `{question}` | `{question,answer,groups[],grounding[]}` |
-| 28 | AI Idea Coach | `POST /api/ai/coach` | Bearer | `{input}` (≥30 chars) | `{input,suggestions[{key,label,text}],model,generated_at,notice}` |
+| 28 | AI Idea Coach | `POST /api/ai/coach` | Bearer | `{input}` (â‰¥30 chars) | `{input,suggestions[{key,label,text}],model,generated_at,notice}` |
 | 29 | Similar ideas | `GET /api/ideas/{id}/similar` | Bearer | Path: idea ID; `?limit=1..10` | `{source{},matches[{record{},score,common[]}],notice}` |
 | 30 | Record similarity decision | `POST /api/ideas/{id}/similarity-decision` | Bearer | `{target_id,decision,score?,reason?}` | `{review{}}` |
-| 31 | Reset demo | `POST /api/admin/reset` | Admin | — | `{reset:true}` |
+| 31 | Reset demo | `POST /api/admin/reset` | Admin | â€” | `{reset:true}` |
 
 ---
 
 ## 4. Auth endpoints
 
-### 4.1 Login — `POST /api/auth/login`
+### 4.1 Login â€” `POST /api/auth/login`
 
 | Item | Structure |
 | --- | --- |
 | Request body | `{ "email": string, "password": string \| null }` |
 | Success | `200 { "token": string, "token_type": "bearer", "user": User }` |
-| Errors | `400` empty password · `401` unknown email |
+| Errors | `400` empty password Â· `401` unknown email |
 
 ```json
 {
-  "token": "VVNTLTAxfDE3OTk5OTk5OTk.3f9c1a…signature",
+  "token": "VVNTLTAxfDE3OTk5OTk5OTk.3f9c1aâ€¦signature",
   "token_type": "bearer",
   "user": {
     "id": "USR-01",
@@ -124,7 +124,7 @@ Authorization: Bearer <token>
 
 | Endpoint | Input | Response |
 | --- | --- | --- |
-| `GET /api/auth/demo-users` | — | `{ users: [{ id, name, email, designation, business_unit, roles[] }], note }` |
+| `GET /api/auth/demo-users` | â€” | `{ users: [{ id, name, email, designation, business_unit, roles[] }], note }` |
 | `GET /api/auth/me` | Bearer token | `{ user: User }` |
 | `PATCH /api/auth/me` | Any of: `Name`, `Designation`, `Business Unit`, `Account / Project`, `Department / Practice`, `Location`, `Manager`, `Skills / Expertise`, `Areas of Interest`, `Notification Preference`, `Application Roles`, `Email` | `{ user: User }` |
 
@@ -181,21 +181,21 @@ mobile app renders forms directly from them.
 
 | Top-level key | Structure |
 | --- | --- |
-| `collection.key` | `string` — API collection key |
+| `collection.key` | `string` â€” API collection key |
 | `collection.label` | `string` |
-| `collection.module_num` | `int` — specification module number (1–30) |
-| `collection.id_prefix` | `string` — e.g. `IDEA` |
-| `collection.id_field` | `string` — e.g. `Idea ID` |
-| `collection.title_field` | `string` — display title field |
+| `collection.module_num` | `int` â€” specification module number (1â€“30) |
+| `collection.id_prefix` | `string` â€” e.g. `IDEA` |
+| `collection.id_field` | `string` â€” e.g. `Idea ID` |
+| `collection.title_field` | `string` â€” display title field |
 | `collection.owner_field` | `string \| null` |
 | `collection.subtitle_field` | `string \| null` |
-| `collection.status_field` | `string \| null` — workflow field |
-| `collection.statuses` | `string[]` — allowed stages |
-| `collection.required` | `string[]` — mandatory field names |
-| `collection.search` | `string[]` — searchable fields |
-| `collection.filters` | `string[]` — recommended filter fields |
-| `collection.columns` | `string[]` — list-column field names |
-| `collection.computed` | `string[]` — server-calculated fields |
+| `collection.status_field` | `string \| null` â€” workflow field |
+| `collection.statuses` | `string[]` â€” allowed stages |
+| `collection.required` | `string[]` â€” mandatory field names |
+| `collection.search` | `string[]` â€” searchable fields |
+| `collection.filters` | `string[]` â€” recommended filter fields |
+| `collection.columns` | `string[]` â€” list-column field names |
+| `collection.computed` | `string[]` â€” server-calculated fields |
 | `collection.read_only` | `bool` |
 | `collection.fields` | `Field[]` |
 | `collection.lookup_options` | `{ [fieldName]: LookupOption[] }` |
@@ -211,7 +211,7 @@ mobile app renders forms directly from them.
 | `options` | string[] | Allowed values for select/status fields |
 | `lookup` | string \| null | Target collection for lookup fields |
 
-**LookupOption:** `{ "id": "IDEA-2001", "label": "IDEA-2001 · KYC Copilot…", "value": "IDEA-2001 · KYC Copilot…" }`
+**LookupOption:** `{ "id": "IDEA-2001", "label": "IDEA-2001 Â· KYC Copilotâ€¦", "value": "IDEA-2001 Â· KYC Copilotâ€¦" }`
 
 ```json
 {
@@ -241,7 +241,7 @@ mobile app renders forms directly from them.
     ],
     "lookup_options": {
       "Linked Problem": [
-        { "id": "PRB-1001", "label": "PRB-1001 · Manual KYC document review delays onboarding by 3.5 days", "value": "PRB-1001 · Manual KYC document review delays onboarding by 3.5 days" }
+        { "id": "PRB-1001", "label": "PRB-1001 Â· Manual KYC document review delays onboarding by 3.5 days", "value": "PRB-1001 Â· Manual KYC document review delays onboarding by 3.5 days" }
       ]
     }
   }
@@ -275,24 +275,24 @@ Dates use ISO-8601 (`YYYY-MM-DD` or full timestamp).
 
 | Collection | Computed fields |
 | --- | --- |
-| `evaluations` | `Overall Score` (0–5) |
-| `readiness` | `Overall Readiness` (0–5) |
-| `risks` | `Severity` (probability × impact, 1–25) |
+| `evaluations` | `Overall Score` (0â€“5) |
+| `readiness` | `Overall Readiness` (0â€“5) |
+| `risks` | `Severity` (probability Ã— impact, 1â€“25) |
 | `metrics` | `Improvement` (absolute + percentage) |
 | `benefits` | `Current Total Hours`, `Monthly / Annual Hours Saved`, `Current / Future Annual Cost`, `Cost Avoidance`, `Net Annual Benefit`, `Payback Period` |
 | `pocs` | `Status / Progress / Health` (combined display) |
 
-### 6.2 List records — `GET /api/records/{collection}`
+### 6.2 List records â€” `GET /api/records/{collection}`
 
 **Query parameters**
 
 | Param | Type | Default | Description |
 | --- | --- | --- | --- |
 | `q` | string | `""` | Case-insensitive search across the collection's search fields |
-| `limit` | int | `50` | Page size, 1–200 |
+| `limit` | int | `50` | Page size, 1â€“200 |
 | `offset` | int | `0` | Pagination offset |
 | `sort` | enum | `updated` | `updated`, `created`, `title`, `status` |
-| `<field>` | string | — | Exact-match filter; repeat for multiple fields (array fields match membership) |
+| `<field>` | string | â€” | Exact-match filter; repeat for multiple fields (array fields match membership) |
 
 Example: `GET /api/records/problems?q=kyc&limit=10&Problem%20Category=Operations&Status=Ideas%20Proposed`
 
@@ -324,14 +324,14 @@ Example: `GET /api/records/problems?q=kyc&limit=10&Problem%20Category=Operations
 }
 ```
 
-### 6.3 Create record — `POST /api/records/{collection}`
+### 6.3 Create record â€” `POST /api/records/{collection}`
 
 | Item | Structure |
 | --- | --- |
-| Body | Flat map of field names → values |
+| Body | Flat map of field names â†’ values |
 | Auto-ID | The server generates `id` and the collection's ID field, e.g. `PRB-1009` |
 | Defaults | Status defaults to the first workflow stage if omitted |
-| Validation | Required fields (table in §9) → `400` when missing |
+| Validation | Required fields (table in Â§9) â†’ `400` when missing |
 | Response | `200 { "record": Record }` |
 | Side effects | Writes a `history` entry and an audit event |
 
@@ -354,7 +354,7 @@ Example: `GET /api/records/problems?q=kyc&limit=10&Problem%20Category=Operations
 | Name | Method & URL | Input | Response |
 | --- | --- | --- | --- |
 | Get record | `GET /api/records/{collection}/{id}` | Path IDs | `{ record, related: [{ collection, record }], collection_meta }` |
-| Update record | `PATCH /api/records/{collection}/{id}` | Partial field map | `{ record }` — system fields (`id`, timestamps, history) are protected |
+| Update record | `PATCH /api/records/{collection}/{id}` | Partial field map | `{ record }` â€” system fields (`id`, timestamps, history) are protected |
 | Delete record | `DELETE /api/records/{collection}/{id}` | Path IDs; Administrator role | `{ deleted: true, id }` |
 
 ### 6.5 Workflow, comments, relations, activity
@@ -375,7 +375,7 @@ Example: `GET /api/records/problems?q=kyc&limit=10&Problem%20Category=Operations
     "Board Stage": "Selected",
     "updatedAt": "2026-12-10T12:55:03+00:00",
     "history": [
-      { "at": "2026-12-10T12:55:03+00:00", "user": "Priya Raman", "action": "Stage changed", "detail": "POC → Selected" }
+      { "at": "2026-12-10T12:55:03+00:00", "user": "Priya Raman", "action": "Stage changed", "detail": "POC â†’ Selected" }
     ]
   }
 }
@@ -399,7 +399,7 @@ Example: `GET /api/records/problems?q=kyc&limit=10&Problem%20Category=Operations
 | `counts` | `{problems, ideas, pocs, running, conquered, evaluations, stories, reused, accelerators, unread}` |
 | `funnel` | `[{name, value, color}]` |
 | `conversions` | `[{from, to, pct}]` |
-| `pipeline` | number — estimated net annual benefit |
+| `pipeline` | number â€” estimated net annual benefit |
 | `net_validated` | number |
 | `hours_validated` | number |
 | `validated_count` | number |
@@ -437,9 +437,9 @@ Adds to the analytics payload:
 
 | Name | Method & URL | Input | Response |
 | --- | --- | --- | --- |
-| List | `GET /api/notifications` | — | `{ items: Notification[], unread: int }` |
+| List | `GET /api/notifications` | â€” | `{ items: Notification[], unread: int }` |
 | Mark one | `POST /api/notifications/{notificationId}/read` | Path ID | `{ notification }` |
-| Mark all | `POST /api/notifications/read-all` | — | `{ updated: int }` |
+| Mark all | `POST /api/notifications/read-all` | â€” | `{ updated: int }` |
 
 **Notification keys:** `id`, `Notification ID / Recipient`, `Type / Priority`,
 `Title / Message`, `Related Object / Action Link`, `Channel[]`,
@@ -455,7 +455,7 @@ Adds to the analytics payload:
 | --- | --- |
 | `query` | string |
 | `groups` | `[{key, label, items: [{record, score, hit_field}]}]` |
-| `answer` | string — grounded portfolio synthesis |
+| `answer` | string â€” grounded portfolio synthesis |
 
 ### 8.2 `POST /api/ask`
 
@@ -468,7 +468,7 @@ Adds to the analytics payload:
 
 | Item | Structure |
 | --- | --- |
-| Request | `{ "input": "Describe the problem, process, pain points and objective…" }` — minimum 30 characters |
+| Request | `{ "input": "Describe the problem, process, pain points and objectiveâ€¦" }` â€” minimum 30 characters |
 | Response | `{ input, suggestions: [{key, label, text}], model, generated_at, notice }` |
 | Suggestion keys | `problem`, `title`, `approach`, `ai`, `tech`, `kpi`, `poc`, `risk`, `reuse` (9 items) |
 | Note | Deterministic simulated AI. Suggestions require explicit human acceptance before saving. |
@@ -478,7 +478,7 @@ Adds to the analytics payload:
   "input": "Our team manually reviews KYC documents. It takes 18 minutes per file and 38% need rework.",
   "suggestions": [
     { "key": "title", "label": "Recommended title", "text": "Agentic document verification copilot with an evidence trail" },
-    { "key": "poc", "label": "POC hypothesis / scope", "text": "If the copilot prepares decisions for one document family…" }
+    { "key": "poc", "label": "POC hypothesis / scope", "text": "If the copilot prepares decisions for one document familyâ€¦" }
   ],
   "model": "coach-v1.2 (deterministic demo)",
   "generated_at": "2026-12-10T12:40:00+00:00",
@@ -490,7 +490,7 @@ Adds to the analytics payload:
 
 | Name | Method & URL | Input | Response |
 | --- | --- | --- | --- |
-| Get matches | `GET /api/ideas/{ideaId}/similar?limit=5` | Path idea ID; `limit` 1–10 | `{source, matches: [{record, score, common[]}], notice}` |
+| Get matches | `GET /api/ideas/{ideaId}/similar?limit=5` | Path idea ID; `limit` 1â€“10 | `{source, matches: [{record, score, common[]}], notice}` |
 | Record decision | `POST /api/ideas/{ideaId}/similarity-decision` | `{target_id, decision, score?, reason?}` | `{review}` |
 
 Valid decisions: `Continue`, `Link`, `Collaborate`, `Merge`, `Join existing`, `Not related`.
@@ -509,9 +509,9 @@ Required fields for `POST`; send other schema fields as needed.
 | 3 | Submit Problem (wizard) | `problems` | PRB | Status | Same as Problem Bank |
 | 4 | Explore Ideas | `ideas` | IDEA | Board Stage | Idea Title, Linked Problem, Idea Owner, Solution Summary |
 | 5 | Idea Submission | `ideas` | IDEA | Board Stage | Same as Explore Ideas |
-| 6 | AI Idea Coach | `coachSessions` | COA | — | — |
-| 7 | Similarity Review | `similarityReviews` | SIM | — | — |
-| 8 | Innovation Canvas | `canvases` | CNV | — | Canvas Title, Problem, Proposed Solution |
+| 6 | AI Idea Coach | `coachSessions` | COA | â€” | â€” |
+| 7 | Similarity Review | `similarityReviews` | SIM | â€” | â€” |
+| 8 | Innovation Canvas | `canvases` | CNV | â€” | Canvas Title, Problem, Proposed Solution |
 | 9 | Challenge Board | `ideas` | IDEA | Board Stage | Same as Idea Submission |
 | 10 | SME Evaluation | `evaluations` | EVA | Status | Linked Idea, Reviewer / SME Category, Decision |
 | 11 | Innovation Readiness | `readiness` | RDY | Status | Linked Idea, Human Decision |
@@ -526,17 +526,17 @@ Required fields for `POST`; send other schema fields as needed.
 | 18 | Success Stories | `stories` | STY | Publication Status | Story ID / Title, The Challenge, Validated Impact |
 | 19 | Accelerator Marketplace | `accelerators` | ACC | Maturity | Accelerator ID / Name / Version, Owner / Team / Category |
 | 20 | AI Agent Gallery | `agents` | AGT | Review Status | Agent ID / Name / Type, Owner / Domain / Target Users, Description / Problem Solved |
-| 21 | Leadership Dashboard | — | — | — | Read-only aggregation endpoint |
-| 22 | My Workspace | — | — | — | Read-only aggregation endpoint |
-| 23 | Collaboration | `discussions` | DSC | — | Comment, Author |
+| 21 | Leadership Dashboard | â€” | â€” | â€” | Read-only aggregation endpoint |
+| 22 | My Workspace | â€” | â€” | â€” | Read-only aggregation endpoint |
+| 23 | Collaboration | `discussions` | DSC | â€” | Comment, Author |
 | 23 | Collaboration requests | `collabRequests` | COL | Status | Purpose / Expected Contribution, Collaboration Recipient |
-| 24 | Notifications | `notifications` | NTF | — | Title / Message |
-| 25 | Workflow Administration | `workflows` | WF | — | Workflow / Object Type, Stage / Sequence |
-| 26 | Master Data | `masterdata` | MD | — | Master Type, Master ID / Name |
-| 27 | Role & Access | `access` | ACL | — | User / Role, Permissions |
+| 24 | Notifications | `notifications` | NTF | â€” | Title / Message |
+| 25 | Workflow Administration | `workflows` | WF | â€” | Workflow / Object Type, Stage / Sequence |
+| 26 | Master Data | `masterdata` | MD | â€” | Master Type, Master ID / Name |
+| 27 | Role & Access | `access` | ACL | â€” | User / Role, Permissions |
 | 28 | AI Governance | `aigovernance` | AIG | Review Status | AI Use Case ID / Purpose, AI Risk Level, Production Owner / Monitoring |
-| 29 | Audit & Activity | `audit` | AUD | — | Read-only |
-| 30 | Global Search & Ask | — | — | — | Search/Ask endpoints |
+| 29 | Audit & Activity | `audit` | AUD | â€” | Read-only |
+| 30 | Global Search & Ask | â€” | â€” | â€” | Search/Ask endpoints |
 
 ---
 
@@ -588,7 +588,7 @@ All errors are JSON:
 ## 12. Quick start (cURL)
 
 ```bash
-BASE=https://curriculum-presented-jefferson-neck.trycloudflare.com
+BASE=https://finding-harbor-directed-viruses.trycloudflare.com
 
 # 1. Login
 TOKEN=$(curl -s -X POST "$BASE/api/auth/login" \
@@ -636,8 +636,9 @@ curl -s -X POST "$BASE/api/ask" \
 3. **Metadata-driven forms:** load `/api/meta/collections/{key}` and render `control` types; `required` lists mandatory fields.
 4. **Lookups:** use `lookup_options[fieldName]`; store the option's `value` exactly as provided.
 5. **Record identity:** use the server `id` for URLs; the display ID field (e.g. `Problem ID`) is separate.
-6. **Computed values:** values such as `Net Annual Benefit`, `Overall Score`, `Severity` and `Improvement` are returned by the server — do not recalculate client-side.
+6. **Computed values:** values such as `Net Annual Benefit`, `Overall Score`, `Severity` and `Improvement` are returned by the server â€” do not recalculate client-side.
 7. **Estimated vs validated:** keep `Benefit Maturity` visible; never blend estimated and validated value.
 8. **Pagination:** use `limit`/`offset`; `total` is the unpaged count.
 9. **Offline handling:** the API returns a single `detail` string for errors; show it and offer retry.
 10. **Security:** demo bearer tokens; replace with SSO/Entra ID before production and disable wildcard CORS.
+
