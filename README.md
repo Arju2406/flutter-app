@@ -124,6 +124,8 @@ Full backend documentation: `https://curriculum-presented-jefferson-neck.tryclou
 
 Complete API reference: [API.md](API.md). Machine-readable summary: [api_endpoints.csv](api_endpoints.csv).
 
+Five-column request/response table (31 endpoints, captured live): [API_DOCUMENTATION.html](API_DOCUMENTATION.html) · [CSV](API_DOCUMENTATION.csv).
+
 ## Notes
 
 - This is a demo environment: authentication accepts any password for known

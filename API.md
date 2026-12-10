@@ -3,6 +3,8 @@
 **Version:** 1.0.0 · **Last verified:** 10 December 2026
 **Type:** REST / JSON · **Backend:** FastAPI + SQLite
 **Interactive docs:** `/docs` (Swagger UI) · `/redoc` · `/openapi.json`
+**Five-column table (live responses):** `API_DOCUMENTATION.html` · `API_DOCUMENTATION.csv`
+**Generator:** `generate_api_doc_table.py` (runs against an isolated demo database)
 
 ---
 
